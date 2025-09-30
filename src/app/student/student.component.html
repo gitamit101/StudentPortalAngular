@@ -1,0 +1,122 @@
+<div class="container-fulid">
+    <div class="row header">
+        <div class="col-6">
+            <h4 class="text-white">Student Portal</h4>
+        </div>
+        <div class="col-6 text-end">
+         
+           <button class="btn btn-outline-info" (click)="OpenModal()">Add Student</button>
+           
+          
+        </div>
+    </div>
+    <div class="row">
+       
+          @for (item of studentList; track $index) {
+             <div class="col-3">
+             <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-6">{{item.name | uppercase}}</div>
+                        <div class="col-6 text-end">{{item.mobile}}</div>
+                    </div>
+                </div>
+                <div class="card-body">
+    <p><b>Email:</b><span style="float: right;">{{item.email}}</span> </p>
+    <p><span><b>Gender:</b>{{item.gender | titlecase}}</span><span style="float:right"><b>DOJ:</b>{{item.doj}}</span> </p>
+    <p><b>Address:</b><span style="float: right;">{{item.address}}</span></p>
+        <p><b>Status:</b><span style="float: right;">{{item.status?'Active':'InActive'}}</span></p>
+                </div>
+                <div class="card-footer">
+                    <div class="row">
+                          <div class="col-6">
+                            <i (click)="OnEditStu(item)" class="btn fa fa-edit text-primary" style="font-size: 25px;"></i>
+                          </div>
+                            <div class="col-6 text-end">
+                                <i (click)="OnDeleteStu(item)" class="btn fa fa-trash text-danger" style="font-size: 25px;"></i>
+                            </div>
+                    </div>
+                </div>
+            </div>
+             </div>
+         
+          }
+           
+       
+    </div>
+</div>
+
+
+<!-- The Modal -->
+<div class="modal" id="myModal" #myModal>
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+          @if(studentObj.id==0){ <h4 class="modal-title">Add Student</h4>}@else {
+ <h4 class="modal-title">Update Student</h4>
+          }
+       
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <div class="row">
+            <div class="col-12">
+                <input [(ngModel)]="studentObj.name" type="text" class="form-control" placeholder="Name" name="name">
+            </div>
+        </div>
+
+         <div class="row mt-3">
+            <div class="col-6">
+                <input [(ngModel)]="studentObj.email" type="text" class="form-control" placeholder="Email" name="email">
+            </div>
+            <div class="col-6">
+                <input [(ngModel)]="studentObj.mobile" type="text" class="form-control" placeholder="Mobile" name="mobile">
+            </div>
+        </div>
+
+         <div class="row mt-3">
+             <div class="col-6">
+               <select class="form-control" [(ngModel)]="studentObj.gender">
+                <option value="">Select Gender</option>
+                <option value="male">Male</option>
+                  <option value="female">Female</option>
+               </select>
+            </div>
+            <div class="col-6">
+                <input [(ngModel)]="studentObj.doj" type="date" class="form-control"  name="doj">
+            </div>
+           
+        </div>
+         <div class="row mt-3">
+            <div class="col-12">
+              <textarea [(ngModel)]="studentObj.address" cols="5" rows="3" class="form-control" placeholder="Address"></textarea>
+            </div>
+        </div>
+         <div class="row mt-3">
+            <div class="col-12">
+              <div class="form-group form-check">
+                <input [(ngModel)]="studentObj.status" type="checkbox" class="form-check-input">
+                <label>Active</label>
+              </div>
+            </div>
+        </div>
+
+      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" (click)="closeModal()">Close</button>
+        @if(studentObj.id==0){
+         <button type="button" class="btn btn-primary" (click)="OnSaveForm()">Save</button>
+        }@else{
+ <button type="button" class="btn btn-primary" (click)="OnUpdateForm()">Update</button>
+        }
+      </div>
+
+    </div>
+  </div>
+</div>
